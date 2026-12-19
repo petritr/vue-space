@@ -3,11 +3,18 @@ import { computed } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { usePlayerStore } from '@/stores/playerStore'
 import { useI18n } from '@/i18n'
+import AppIcon from '@/components/ui/AppIcon.vue'
 
 const router = useRouter()
 const route = useRoute()
 const playerStore = usePlayerStore()
 const { t } = useI18n()
+
+// The last level has nothing left to reach
+const levelProgress = computed(() => {
+  const { current, needed } = playerStore.xpProgress
+  return needed > 0 ? Math.min(100, (current / needed) * 100) : 100
+})
 
 const showBack = computed(() => route.name !== 'home')
 
@@ -26,15 +33,18 @@ function goBack() {
 
 <template>
   <header class="app-header">
-    <button v-if="showBack" class="back-btn" @click="goBack" :aria-label="t('goBack')">
-      <span class="back-arrow">&#8592;</span>
+    <button v-if="showBack" class="back-btn toy toy--round" @click="goBack" :aria-label="t('goBack')">
+      <AppIcon name="back" />
     </button>
     <div v-else class="header-spacer" />
 
-    <h1 class="header-title">{{ t('appTitle') }}</h1>
+    <p class="header-title">{{ t('appTitle') }}</p>
 
     <div class="header-stats" v-if="playerStore.isProfileSetup">
-      <span class="level-badge">Lv.{{ playerStore.currentLevel }}</span>
+      <span class="level">{{ t('level', { n: playerStore.currentLevel }) }}</span>
+      <span class="level-track" aria-hidden="true">
+        <span class="level-fill" :style="{ width: `${levelProgress}%` }" />
+      </span>
     </div>
     <div v-else class="header-spacer" />
   </header>
@@ -42,60 +52,51 @@ function goBack() {
 
 <style scoped>
 .app-header {
-  display: flex;
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr) 80px;
+  gap: 4px;
   align-items: center;
-  justify-content: space-between;
   padding: 8px var(--game-padding);
-  background: rgba(0, 0, 0, 0.3);
-  backdrop-filter: blur(10px);
+  background: var(--color-bg-well);
+  border-bottom: var(--outline);
   z-index: 10;
-  min-height: 48px;
-}
-
-.back-btn {
-  width: 48px;
-  height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--border-radius-full);
-  background: rgba(255, 255, 255, 0.1);
-  transition: background var(--transition-fast);
-  font-size: 1.2rem;
-}
-
-.back-btn:hover {
-  background: rgba(255, 255, 255, 0.2);
-}
-
-.back-arrow {
-  line-height: 1;
 }
 
 .header-title {
-  font-size: var(--font-size-lg);
   font-family: var(--font-heading);
-  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  font-size: clamp(1rem, 5vw, var(--font-size-lg));
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
 }
 
 .header-stats {
   display: flex;
-  align-items: center;
-  gap: 8px;
+  flex-direction: column;
+  gap: 3px;
+  text-align: center;
 }
 
-.level-badge {
-  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
-  padding: 4px 12px;
-  border-radius: var(--border-radius-full);
+.level {
+  font-family: var(--font-heading);
   font-size: var(--font-size-sm);
-  font-weight: 700;
+  font-weight: 600;
+  line-height: 1.1;
 }
 
-.header-spacer {
-  width: 40px;
+.level-track {
+  height: 14px;
+  overflow: hidden;
+  border: var(--outline);
+  border-radius: var(--border-radius-full);
+  background: var(--color-bg-primary);
+}
+
+.level-fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--border-radius-full);
+  background: var(--color-gold);
+  transition: width 0.5s ease;
 }
 </style>

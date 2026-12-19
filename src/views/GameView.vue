@@ -115,7 +115,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
     <!-- Pause overlay -->
     <Transition name="fade">
       <div v-if="gameStore.isPaused && !gameStore.isGameOver" class="pause-overlay">
-        <div class="pause-content">
+        <div class="pause-content panel">
           <h2>{{ t('paused') }}</h2>
           <div class="pause-actions">
             <GameButton ref="resumeButton" block @click="resumeGame">{{ t('resume') }}</GameButton>
@@ -153,12 +153,11 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 .pause-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.8);
+  background: rgba(13, 11, 46, 0.8);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 15;
-  backdrop-filter: blur(8px);
 }
 
 .pause-content {
@@ -177,7 +176,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
-  width: 200px;
+  width: 220px;
 }
 
 .fade-enter-active,

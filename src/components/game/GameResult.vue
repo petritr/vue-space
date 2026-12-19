@@ -45,7 +45,7 @@ onUnmounted(() => audio.stopSpeaking())
 
 <template>
   <div class="game-result">
-    <div class="result-content">
+    <div class="result-content panel">
       <h2 class="result-title">{{ t('missionComplete') }}</h2>
 
       <p class="encouragement">{{ encouragement }}</p>
@@ -75,11 +75,11 @@ onUnmounted(() => audio.stopSpeaking())
 .game-result {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.85);
   display: flex;
   overflow-y: auto;
+  padding: var(--space-md);
   z-index: 20;
-  backdrop-filter: blur(8px);
+  background: rgba(13, 11, 46, 0.88);
   animation: fadeIn 0.3s ease;
 }
 
@@ -88,53 +88,55 @@ onUnmounted(() => audio.stopSpeaking())
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-md);
-  padding: var(--space-xl);
-  text-align: center;
-  max-width: 360px;
+  gap: 12px;
   width: 100%;
+  max-width: 380px;
+  padding: var(--space-lg);
+  text-align: center;
+  background: var(--color-bg-card);
+  box-shadow: 0 8px 0 var(--color-ink);
 }
 
 .result-title {
   font-size: var(--font-size-2xl);
-  background: linear-gradient(135deg, var(--color-gold), var(--color-warning));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
 }
 
 .encouragement {
-  color: var(--color-text-muted);
   font-size: var(--font-size-lg);
-  font-family: var(--font-heading);
+  line-height: 1.35;
+  color: var(--color-text-muted);
 }
 
 .score-section {
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  align-items: baseline;
+  gap: 10px;
 }
 
 .final-score-label {
-  font-size: var(--font-size-sm);
-  color: var(--color-text-dim);
-  text-transform: uppercase;
-  letter-spacing: 2px;
+  font-size: var(--font-size-lg);
 }
 
 .final-score {
   font-family: var(--font-heading);
   font-size: 3rem;
   font-weight: 700;
+  line-height: 1;
   color: var(--color-gold);
-  text-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+}
+
+.game-result :deep(.star-rating) {
+  order: -1;
 }
 
 .xp-earned {
-  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
-  padding: 6px 20px;
+  padding: 4px 18px;
+  border: var(--outline);
   border-radius: var(--border-radius-full);
+  background: var(--color-success);
+  color: var(--color-ink);
   font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
   font-weight: 600;
 }
 
@@ -147,7 +149,8 @@ onUnmounted(() => audio.stopSpeaking())
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
 }
 </style>

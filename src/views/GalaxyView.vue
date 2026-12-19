@@ -7,6 +7,7 @@ import { useI18n } from '@/i18n'
 import Starfield from '@/components/canvas/Starfield.vue'
 import GalaxySpiral from '@/components/galaxy/GalaxySpiral.vue'
 import GalaxyPlaceIcon from '@/components/galaxy/GalaxyPlaceIcon.vue'
+import AppIcon from '@/components/ui/AppIcon.vue'
 import GameButton from '@/components/ui/GameButton.vue'
 import Modal from '@/components/ui/Modal.vue'
 
@@ -76,7 +77,7 @@ onUnmounted(() => audio.stopSpeaking())
         <li v-for="fact in facts" :key="fact">{{ fact }}</li>
       </ul>
       <GameButton block @click="audio.speak(facts.join(' '))">
-        <span aria-hidden="true">&#128264;</span> {{ t('listen') }}
+        <AppIcon name="sound" /> {{ t('listen') }}
       </GameButton>
     </Modal>
   </div>
@@ -113,6 +114,10 @@ onUnmounted(() => audio.stopSpeaking())
   aspect-ratio: 1;
 }
 
+.galaxy-text h1 {
+  font-size: var(--font-size-2xl);
+}
+
 .place {
   position: absolute;
   transform: translate(-50%, -30px);
@@ -126,7 +131,6 @@ onUnmounted(() => audio.stopSpeaking())
 .place-icon {
   width: 56px;
   height: 56px;
-  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.5));
   transition: transform var(--transition-fast);
 }
 
@@ -142,13 +146,13 @@ onUnmounted(() => audio.stopSpeaking())
   font-family: var(--font-heading);
   font-size: var(--font-size-xs);
   font-weight: 600;
-  line-height: 1.3;
-  background: rgba(10, 14, 42, 0.8);
+  line-height: 1.25;
+  background: var(--color-bg-well);
 }
 
 .place-here {
   background: var(--color-gold);
-  color: #1a0a3e;
+  color: var(--color-ink);
 }
 
 .place--home .place-icon {

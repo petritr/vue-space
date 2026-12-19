@@ -2,6 +2,9 @@
 import { onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import SolarSystemMap from '@/components/canvas/SolarSystemMap.vue'
+import AppIcon from '@/components/ui/AppIcon.vue'
+import RocketShip from '@/components/ui/RocketShip.vue'
+import { ROCKET_ID } from '@/data/ships'
 import Starfield from '@/components/canvas/Starfield.vue'
 import { usePlayerStore } from '@/stores/playerStore'
 import { useProgressStore } from '@/stores/progressStore'
@@ -30,8 +33,8 @@ function onSelectPlanet(planet: Planet) {
 
     <div class="map-container">
       <SolarSystemMap @select-planet="onSelectPlanet" />
-      <button class="nav-link galaxy-link" @click="router.push({ name: 'galaxy' })">
-        <span aria-hidden="true">&#127756;</span> {{ t('milkyWay') }}
+      <button class="nav-link galaxy-link toy" @click="router.push({ name: 'galaxy' })">
+        <AppIcon name="galaxy" /> {{ t('milkyWay') }}
       </button>
     </div>
 
@@ -40,15 +43,16 @@ function onSelectPlanet(planet: Planet) {
         <span class="stat">
           {{ progressStore.visitedPlanets.length }}/8 {{ t('planets') }}
         </span>
-        <span class="stat-divider">|</span>
         <span class="stat">{{ progressStore.totalStars }} {{ t('stars') }}</span>
       </div>
       <div class="nav-links">
-        <button class="nav-link" @click="router.push({ name: 'achievements' })">
+        <button class="nav-link toy" @click="router.push({ name: 'achievements' })">
           {{ t('badges') }}
         </button>
-        <button class="nav-link" @click="router.push({ name: 'ship' })">
-          {{ playerStore.selectedShip.emoji }} {{ t('ship') }}
+        <button class="nav-link toy" @click="router.push({ name: 'ship' })">
+          <RocketShip v-if="playerStore.selectedShipId === ROCKET_ID" class="ship-icon" />
+          <template v-else>{{ playerStore.selectedShip.emoji }}</template>
+          {{ t('ship') }}
         </button>
       </div>
     </div>
@@ -66,6 +70,7 @@ function onSelectPlanet(planet: Planet) {
 .map-container {
   flex: 1;
   position: relative;
+  min-height: 0;
 }
 
 .galaxy-link {
@@ -77,23 +82,22 @@ function onSelectPlanet(planet: Planet) {
 .bottom-bar {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   justify-content: space-between;
+  gap: var(--space-sm);
   padding: var(--space-sm) var(--game-padding);
-  background: rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(10px);
+  background: var(--color-bg-well);
+  border-top: var(--outline);
   z-index: 1;
 }
 
 .stats {
   display: flex;
-  align-items: center;
-  gap: var(--space-sm);
-  font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
-}
-
-.stat-divider {
-  opacity: 0.3;
+  flex-wrap: wrap;
+  column-gap: var(--space-md);
+  font-family: var(--font-heading);
+  font-weight: 500;
+  line-height: 1.3;
 }
 
 .nav-links {
@@ -102,15 +106,16 @@ function onSelectPlanet(planet: Planet) {
 }
 
 .nav-link {
-  min-height: 44px;
-  padding: 6px 14px;
-  border-radius: var(--border-radius-full);
-  background: rgba(255, 255, 255, 0.1);
-  font-size: var(--font-size-sm);
-  transition: background var(--transition-fast);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 46px;
+  padding: 4px 14px;
+  font-size: var(--font-size-base);
+  --ledge: 4px;
 }
 
-.nav-link:hover {
-  background: rgba(255, 255, 255, 0.2);
+.nav-link .ship-icon {
+  height: 30px;
 }
 </style>

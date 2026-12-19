@@ -8,7 +8,7 @@ defineProps<{
 </script>
 
 <template>
-  <svg viewBox="0 0 60 60" aria-hidden="true" stroke="#1a0a3e" stroke-width="3" stroke-linejoin="round">
+  <svg viewBox="0 0 60 60" aria-hidden="true" stroke="#180c40" stroke-width="3" stroke-linejoin="round">
     <template v-if="icon === 'sun'">
       <path
         v-for="i in 8"

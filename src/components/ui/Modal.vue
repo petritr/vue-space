@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { useI18n } from '@/i18n'
+import AppIcon from '@/components/ui/AppIcon.vue'
 
 defineProps<{
   title?: string
@@ -30,8 +31,8 @@ onBeforeUnmount(() => dialog.value?.close())
       <div class="modal-content">
         <div class="modal-header" v-if="title">
           <h2 class="modal-title">{{ title }}</h2>
-          <button class="modal-close" @click="$emit('close')" :aria-label="t('close')">
-            &#10005;
+          <button class="toy toy--round" @click="$emit('close')" :aria-label="t('close')">
+            <AppIcon name="close" />
           </button>
         </div>
         <div class="modal-body">
@@ -50,15 +51,15 @@ onBeforeUnmount(() => dialog.value?.close())
   max-height: 85vh;
   overflow-y: auto;
   color: var(--color-text);
-  background: linear-gradient(135deg, #1a1a4e, #2a1a5e);
+  background: var(--color-bg-well);
   border-radius: var(--border-radius-lg);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  border: var(--outline);
+  box-shadow: 0 8px 0 var(--color-ink);
   animation: modal-in 0.25s ease;
 }
 
 .modal::backdrop {
-  background: rgba(0, 0, 0, 0.7);
+  background: rgba(13, 11, 46, 0.8);
 }
 
 .modal-content {
@@ -74,23 +75,6 @@ onBeforeUnmount(() => dialog.value?.close())
 
 .modal-title {
   font-size: var(--font-size-xl);
-}
-
-.modal-close {
-  width: 48px;
-  height: 48px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--border-radius-full);
-  background: rgba(255, 255, 255, 0.1);
-  font-size: 1rem;
-  transition: background var(--transition-fast);
-}
-
-.modal-close:hover {
-  background: rgba(255, 255, 255, 0.2);
 }
 
 @keyframes modal-in {

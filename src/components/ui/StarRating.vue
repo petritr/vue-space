@@ -22,31 +22,37 @@ defineProps<{
 <style scoped>
 .star-rating {
   display: inline-flex;
-  gap: 4px;
+  gap: 6px;
+  line-height: 1;
 }
 
 .star {
-  transition: transform 0.3s ease, color 0.3s ease;
+  -webkit-text-stroke: 5px var(--color-ink);
+  paint-order: stroke fill;
 }
 
 .star--filled {
   color: var(--color-gold);
-  text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
 }
 
 .star--empty {
-  color: rgba(255, 255, 255, 0.2);
+  color: var(--color-secondary);
+}
+
+.star-rating--sm {
+  gap: 5px;
 }
 
 .star-rating--sm .star {
-  font-size: 1.2rem;
+  -webkit-text-stroke-width: 3px;
+  font-size: 1.4rem;
 }
 
 .star-rating--md .star {
-  font-size: 1.8rem;
+  font-size: 2rem;
 }
 
 .star-rating--lg .star {
-  font-size: 2.5rem;
+  font-size: 3.4rem;
 }
 </style>

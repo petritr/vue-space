@@ -6,6 +6,7 @@ import { useAudio } from '@/composables/useAudio'
 import { useI18n } from '@/i18n'
 import { getQuizByPlanetId } from '@/data/quizzes'
 import { shuffle, shuffleAnswers } from '@/utils/shuffle'
+import AppIcon from '@/components/ui/AppIcon.vue'
 import GameButton from '@/components/ui/GameButton.vue'
 
 const gameStore = useGameStore()
@@ -129,8 +130,8 @@ onUnmounted(() => {
     <div class="question-card" v-if="currentQuestion">
       <div class="question-header">
         <h2 ref="questionHeading" class="question-text" tabindex="-1">{{ currentQuestion.question }}</h2>
-        <button class="speak-btn" @click="speakQuestion" aria-label="Read question aloud" title="Read aloud">
-          &#128264;
+        <button class="speak-btn toy toy--round" @click="speakQuestion" aria-label="Read question aloud" title="Read aloud">
+          <AppIcon name="sound" />
         </button>
       </div>
 
@@ -138,7 +139,7 @@ onUnmounted(() => {
         <button
           v-for="(answer, i) in currentQuestion.answers"
           :key="i"
-          class="answer-btn"
+          class="answer-btn toy"
           :class="{
             'answer-btn--correct': showResult && i === currentQuestion.correctIndex,
             'answer-btn--wrong': showResult && i === selectedAnswer && !isCorrect,
@@ -153,7 +154,7 @@ onUnmounted(() => {
       </div>
 
       <Transition name="slide-up">
-        <div v-if="showResult" class="result-feedback">
+        <div v-if="showResult" class="result-feedback panel">
           <div class="feedback-header" :class="isCorrect ? 'feedback--correct' : 'feedback--wrong'">
             <span class="feedback-icon">{{ isCorrect ? '&#10004;' : '&#10060;' }}</span>
             <span>{{ isCorrect ? t('correct') : t('notQuite') }}</span>
@@ -178,10 +179,10 @@ onUnmounted(() => {
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  padding: var(--space-lg) var(--game-padding);
-  max-width: 500px;
-  margin: 0 auto;
   gap: var(--space-lg);
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 72px var(--game-padding) var(--space-lg);
 }
 
 .quiz-progress {
@@ -193,8 +194,6 @@ onUnmounted(() => {
 
 .progress-text {
   font-family: var(--font-heading);
-  font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
 }
 
 .progress-dots {
@@ -203,16 +202,15 @@ onUnmounted(() => {
 }
 
 .dot {
-  width: 10px;
-  height: 10px;
+  width: 16px;
+  height: 16px;
+  border: var(--outline);
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.15);
-  transition: all var(--transition-normal);
+  background: var(--color-bg-card);
 }
 
 .dot--current {
-  background: var(--color-primary);
-  box-shadow: 0 0 8px rgba(0, 212, 255, 0.5);
+  background: var(--color-gold);
   transform: scale(1.3);
 }
 
@@ -228,71 +226,38 @@ onUnmounted(() => {
 
 .question-header {
   display: flex;
-  align-items: flex-start;
-  gap: var(--space-sm);
-  justify-content: center;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
 }
 
 .question-text {
   font-size: var(--font-size-xl);
-  text-align: center;
-  line-height: 1.4;
-}
-
-.speak-btn {
-  width: 44px;
-  height: 44px;
-  min-width: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--border-radius-full);
-  background: rgba(255, 255, 255, 0.1);
-  font-size: 1.3rem;
-  transition: background var(--transition-fast);
-  flex-shrink: 0;
-}
-
-.speak-btn:hover {
-  background: rgba(255, 255, 255, 0.2);
+  line-height: 1.3;
 }
 
 .answers {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-sm);
+  display: grid;
+  gap: 10px;
 }
 
 .answer-btn {
   display: flex;
   align-items: center;
-  gap: var(--space-md);
-  padding: var(--space-md);
-  border-radius: var(--border-radius-md);
-  background: var(--color-bg-card);
-  border: 2px solid rgba(255, 255, 255, 0.1);
+  gap: 12px;
+  min-height: 60px;
+  padding: 10px 14px;
   text-align: left;
-  min-height: var(--button-min-height);
-  transition: all var(--transition-fast);
-}
-
-.answer-btn:hover:not(.answer-btn--disabled) {
-  background: var(--color-bg-card-hover);
-  border-color: rgba(255, 255, 255, 0.2);
-}
-
-.answer-btn:active:not(.answer-btn--disabled) {
-  transform: scale(0.98);
 }
 
 .answer-btn--correct {
-  background: color-mix(in srgb, var(--color-success) 15%, transparent) !important;
-  border-color: var(--color-success) !important;
+  --face: var(--color-success);
+  color: var(--color-ink);
 }
 
 .answer-btn--wrong {
-  background: color-mix(in srgb, var(--color-danger) 15%, transparent) !important;
-  border-color: var(--color-danger) !important;
+  --face: var(--color-danger);
+  color: var(--color-ink);
   animation: shake 0.4s ease;
 }
 
@@ -301,31 +266,30 @@ onUnmounted(() => {
 }
 
 .answer-letter {
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: var(--border-radius-full);
-  background: rgba(255, 255, 255, 0.1);
-  font-family: var(--font-heading);
-  font-weight: 600;
-  font-size: var(--font-size-sm);
   flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--color-ink);
+  color: #fff;
 }
 
 .answer-text {
-  font-size: var(--font-size-base);
+  font-size: var(--font-size-lg);
+  font-weight: 500;
+  line-height: 1.25;
 }
 
 .result-feedback {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-sm);
+  gap: 10px;
   padding: var(--space-md);
-  border-radius: var(--border-radius-md);
-  background: var(--color-bg-card);
+  background: var(--color-bg-well);
 }
 
 .feedback-header {
@@ -347,9 +311,7 @@ onUnmounted(() => {
 
 .explanation {
   text-align: center;
-  font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
-  line-height: 1.5;
+  line-height: 1.45;
 }
 
 .slide-up-enter-active {

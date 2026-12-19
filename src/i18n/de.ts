@@ -373,4 +373,16 @@ export default {
   'galaxy.crab.fact1': 'Diese leuchtende Wolke ist der Rest eines explodierten Sterns.',
   'galaxy.crab.fact2': 'Menschen in China sahen die Explosion im Jahr 1054. Sie war so hell, dass man sie am Tag sehen konnte!',
   'galaxy.crab.fact3': 'In der Mitte dreht sich ein winziger Reststern 30-mal pro Sekunde.',
+
+  // Header
+  level: 'Level {n}',
+
+  // Rocket paint
+  paintRocket: 'Male deine Rakete an',
+  'color.red': 'Rot',
+  'color.orange': 'Orange',
+  'color.green': 'Grün',
+  'color.blue': 'Blau',
+  'color.purple': 'Lila',
+  'color.pink': 'Rosa',
 } as const

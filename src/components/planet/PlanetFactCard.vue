@@ -45,68 +45,75 @@ function flip() {
 .fact-card {
   display: block;
   width: 100%;
-  perspective: 800px;
-  cursor: pointer;
-  min-height: 140px;
+  perspective: 900px;
+  border-radius: var(--border-radius-lg);
 }
 
+/* Both sides share one grid cell, so the card is as tall as its longer side */
 .fact-card-inner {
-  display: block;
-  position: relative;
-  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   height: 100%;
-  min-height: 140px;
-  transition: transform 0.5s ease;
+  min-height: 92px;
+  transition: transform 0.45s ease;
   transform-style: preserve-3d;
 }
 
 .fact-card--flipped .fact-card-inner {
-  transform: rotateY(180deg);
+  transform: rotateX(180deg);
 }
 
 .fact-front,
 .fact-back {
-  position: absolute;
-  inset: 0;
+  grid-area: 1 / 1;
   backface-visibility: hidden;
-  border-radius: var(--border-radius-md);
-  padding: var(--space-md);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-sm);
+  border: var(--outline);
+  border-radius: var(--border-radius-lg);
+  padding: 12px var(--space-md);
 }
 
 .fact-front {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  align-items: center;
+  column-gap: 14px;
+  text-align: left;
   background: var(--color-bg-card);
-  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .fact-back {
-  background: linear-gradient(135deg, rgba(0, 212, 255, 0.15), rgba(168, 85, 247, 0.15));
-  border: 1px solid rgba(0, 212, 255, 0.3);
-  transform: rotateY(180deg);
+  display: flex;
+  align-items: center;
+  background: #fffaf0;
+  color: var(--color-ink);
+  transform: rotateX(180deg);
 }
 
 .fact-icon {
-  font-size: 2.5rem;
+  grid-row: span 2;
+  font-size: 2.4rem;
 }
 
 .fact-title {
+  align-self: end;
   font-family: var(--font-heading);
-  font-size: var(--font-size-base);
+  font-size: var(--font-size-lg);
   font-weight: 600;
+  line-height: 1.2;
 }
 
 .tap-hint {
+  align-self: start;
   font-size: var(--font-size-xs);
-  color: var(--color-text-dim);
+  color: var(--color-text-muted);
 }
 
 .fact-description {
+  width: 100%;
   font-size: var(--font-size-sm);
-  text-align: center;
-  line-height: 1.5;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: left;
 }
 </style>

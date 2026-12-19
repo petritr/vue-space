@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { usePlayerStore } from '@/stores/playerStore'
-import { ships } from '@/data/ships'
+import { ships, ROCKET_ID } from '@/data/ships'
+import { rocketColors } from '@/utils/rocketArt'
 import { useI18n } from '@/i18n'
 import GameButton from '@/components/ui/GameButton.vue'
+import RocketShip from '@/components/ui/RocketShip.vue'
 
 const playerStore = usePlayerStore()
 const { t } = useI18n()
@@ -29,22 +31,43 @@ function selectShip(ship: (typeof ships)[0]) {
 </script>
 
 <template>
-  <div class="ship-view">
+  <div class="ship-view page">
     <h1>{{ t('yourShip') }}</h1>
     <p class="ship-subtitle">{{ t('chooseRide') }}</p>
+
+    <section class="paint-shop panel">
+      <RocketShip class="paint-rocket" flame />
+      <div>
+        <h2 id="paint-title">{{ t('paintRocket') }}</h2>
+        <div class="paint-colors" role="group" aria-labelledby="paint-title">
+          <button
+            v-for="(shades, color) in rocketColors"
+            :key="color"
+            class="paint-color"
+            :style="{ background: shades.main }"
+            :aria-label="t(`color.${color}`)"
+            :aria-pressed="playerStore.rocketColor === color"
+            @click="playerStore.rocketColor = color"
+          >
+            <span v-if="playerStore.rocketColor === color" aria-hidden="true">&#10003;</span>
+          </button>
+        </div>
+      </div>
+    </section>
 
     <div class="ships-grid">
       <div
         v-for="ship in ships"
         :key="ship.id"
-        class="ship-card"
+        class="ship-card panel"
         :class="{
           'ship-card--selected': playerStore.selectedShipId === ship.id,
           'ship-card--locked': !isShipUnlocked(ship),
           'ship-card--unlockable': canUnlockShip(ship),
         }"
       >
-        <span class="ship-emoji" :class="{ 'ship-emoji--locked': !isShipUnlocked(ship) }">
+        <RocketShip v-if="ship.id === ROCKET_ID" class="ship-rocket" />
+        <span v-else class="ship-emoji" :class="{ 'ship-emoji--locked': !isShipUnlocked(ship) }">
           {{ isShipUnlocked(ship) ? ship.emoji : '&#128274;' }}
         </span>
         <span class="ship-name">{{ t(`ship.${ship.id}` as any) }}</span>
@@ -80,13 +103,11 @@ function selectShip(ship: (typeof ships)[0]) {
 
 <style scoped>
 .ship-view {
-  padding: var(--space-md) var(--game-padding) var(--space-2xl);
-  max-width: 600px;
-  margin: 0 auto;
+  max-width: 760px;
 }
 
 .ship-view h1 {
-  font-size: var(--font-size-2xl);
+  margin-bottom: 4px;
 }
 
 .ship-subtitle {
@@ -94,15 +115,65 @@ function selectShip(ship: (typeof ships)[0]) {
   margin-bottom: var(--space-lg);
 }
 
+.paint-shop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-lg);
+  padding: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.paint-rocket {
+  height: 180px;
+  min-width: 0;
+}
+
+.paint-shop h2 {
+  margin-bottom: var(--space-md);
+  font-size: var(--font-size-lg);
+}
+
+.paint-colors {
+  display: grid;
+  grid-template-columns: repeat(3, 50px);
+  gap: 10px;
+}
+
+.paint-color {
+  width: 50px;
+  height: 50px;
+  border: 4px solid var(--color-ink);
+  border-radius: 50%;
+  color: var(--color-ink);
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1;
+  transition: transform var(--transition-fast);
+}
+
+.paint-color[aria-pressed='true'] {
+  border-color: #fff;
+  transform: scale(1.1);
+}
+
+.paint-color:focus-visible {
+  border-radius: 50%;
+}
+
+.ship-rocket {
+  height: 64px;
+}
+
 .ships-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-md);
 }
 
 @media (min-width: 500px) {
   .ships-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -110,28 +181,22 @@ function selectShip(ship: (typeof ships)[0]) {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: var(--space-sm);
-  padding: var(--space-md);
-  border-radius: var(--border-radius-md);
-  background: var(--color-bg-card);
-  border: 2px solid rgba(255, 255, 255, 0.08);
+  padding: var(--space-md) var(--space-sm);
   text-align: center;
-  transition: all var(--transition-fast);
 }
 
 .ship-card--selected {
-  border-color: var(--color-primary);
-  background: rgba(0, 212, 255, 0.1);
+  border-color: var(--color-gold);
 }
 
 .ship-card--locked {
-  opacity: 0.6;
+  background: var(--color-bg-well);
 }
 
 .ship-card--unlockable {
   border-color: var(--color-success);
-  opacity: 1;
-  animation: glow 2s ease-in-out infinite alternate;
 }
 
 .ship-emoji {
@@ -139,31 +204,47 @@ function selectShip(ship: (typeof ships)[0]) {
 }
 
 .ship-emoji--locked {
-  font-size: 2rem;
-  opacity: 0.5;
+  font-size: 2.4rem;
 }
 
 .ship-name {
   font-family: var(--font-heading);
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-lg);
   font-weight: 600;
+  line-height: 1.2;
 }
 
 .ship-requirement {
   font-size: var(--font-size-xs);
-  color: var(--color-text-dim);
+  line-height: 1.35;
+  color: var(--color-text-muted);
 }
 
 .selected-label {
-  font-size: var(--font-size-xs);
-  color: var(--color-primary);
+  font-family: var(--font-heading);
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 1px;
+  color: var(--color-gold);
 }
 
-@keyframes glow {
-  from { box-shadow: 0 0 5px rgba(125, 255, 107, 0.2); }
-  to { box-shadow: 0 0 15px rgba(125, 255, 107, 0.4); }
+.ship-card .game-btn {
+  max-width: 100%;
+  padding: 6px 12px;
+  hyphens: auto;
+}
+
+/* Long words on tiny screens, mostly German with large text */
+@media (max-width: 360px) {
+  .ship-view {
+    hyphens: auto;
+  }
+
+  .paint-shop {
+    gap: 12px;
+  }
+
+  .ship-card {
+    min-width: 0;
+    padding-inline: 4px;
+  }
 }
 </style>

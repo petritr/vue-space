@@ -64,79 +64,83 @@ function getGameBestScore(gameType: string): number {
 </script>
 
 <template>
-  <div class="planet-view" v-if="planet">
-    <div class="planet-header">
-      <div class="planet-visual">
-        <img v-if="planet.image" :src="planet.image" :alt="planetName" class="planet-image" />
-        <div v-else class="planet-circle" :style="{ background: planet.color }">
-          <span class="planet-initial">{{ planetName[0] }}</span>
+  <div class="planet-view page" v-if="planet">
+    <div class="planet-intro">
+      <div class="planet-header">
+        <div class="planet-visual">
+          <img v-if="planet.image" :src="planet.image" :alt="planetName" class="planet-image" />
+          <div v-else class="planet-circle" :style="{ background: planet.color }">
+            <span class="planet-initial">{{ planetName[0] }}</span>
+          </div>
+        </div>
+        <div class="planet-info">
+          <h1 class="planet-name">{{ planetName }}</h1>
+          <p class="planet-desc">{{ planetDesc }}</p>
         </div>
       </div>
-      <div class="planet-info">
-        <h1 class="planet-name">{{ planetName }}</h1>
-        <p class="planet-desc">{{ planetDesc }}</p>
+
+      <div class="planet-stats">
+        <div class="stat-item panel">
+          <span class="stat-label">{{ t('distanceFromSun') }}</span>
+          <span class="stat-value">{{ t(`planet.${planetId}.distanceFromSun` as any) }}</span>
+        </div>
+        <div class="stat-item panel">
+          <span class="stat-label">{{ t('diameter') }}</span>
+          <span class="stat-value">{{ t(`planet.${planetId}.diameter` as any) }}</span>
+        </div>
+        <div class="stat-item panel">
+          <span class="stat-label">{{ t('dayLength') }}</span>
+          <span class="stat-value">{{ t(`planet.${planetId}.dayLength` as any) }}</span>
+        </div>
+        <div class="stat-item panel">
+          <span class="stat-label">{{ t('yearLength') }}</span>
+          <span class="stat-value">{{ t(`planet.${planetId}.yearLength` as any) }}</span>
+        </div>
+      </div>
+
+      <div class="fun-fact-callout panel">
+        <span class="callout-icon">&#128161;</span>
+        <p>{{ planetComparison }}</p>
       </div>
     </div>
 
-    <div class="planet-stats">
-      <div class="stat-item">
-        <span class="stat-label">{{ t('distanceFromSun') }}</span>
-        <span class="stat-value">{{ t(`planet.${planetId}.distanceFromSun` as any) }}</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-label">{{ t('diameter') }}</span>
-        <span class="stat-value">{{ t(`planet.${planetId}.diameter` as any) }}</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-label">{{ t('dayLength') }}</span>
-        <span class="stat-value">{{ t(`planet.${planetId}.dayLength` as any) }}</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-label">{{ t('yearLength') }}</span>
-        <span class="stat-value">{{ t(`planet.${planetId}.yearLength` as any) }}</span>
-      </div>
-    </div>
+    <div class="planet-activities">
+      <section class="facts-section">
+        <h2 class="section-title">{{ t('funFacts') }}</h2>
+        <div class="facts-grid">
+          <PlanetFactCard
+            v-for="(fact, i) in localizedFacts"
+            :key="fact.title"
+            :fact="fact"
+            @read="progressStore.recordFactRead(planetId, i)"
+          />
+        </div>
+      </section>
 
-    <div class="fun-fact-callout">
-      <span class="callout-icon">&#128161;</span>
-      <p>{{ planetComparison }}</p>
-    </div>
-
-    <section class="facts-section">
-      <h2 class="section-title">{{ t('funFacts') }}</h2>
-      <div class="facts-grid">
-        <PlanetFactCard
-          v-for="(fact, i) in localizedFacts"
-          :key="fact.title"
-          :fact="fact"
-          @read="progressStore.recordFactRead(planetId, i)"
-        />
-      </div>
-    </section>
-
-    <section class="games-section">
-      <h2 class="section-title">{{ t('miniGames') }}</h2>
-      <div class="games-list">
-        <div
-          v-for="gameType in planet.availableGames"
-          :key="gameType"
-          class="game-card"
-        >
-          <div class="game-card-info">
-            <span class="game-icon">{{ gameConfigs[gameType]?.icon }}</span>
-            <div>
-              <h3 class="game-name">{{ getGameLabel(gameType) }}</h3>
-              <p class="game-desc">{{ getGameDesc(gameType) }}</p>
-              <div class="game-progress" v-if="getGameBestScore(gameType) > 0">
-                <StarRating :stars="getGameStars(gameType)" size="sm" />
-                <span class="best-score">{{ t('best') }}: {{ getGameBestScore(gameType) }}</span>
+      <section class="games-section">
+        <h2 class="section-title">{{ t('miniGames') }}</h2>
+        <div class="games-list">
+          <div
+            v-for="gameType in planet.availableGames"
+            :key="gameType"
+            class="game-card panel"
+          >
+            <div class="game-card-info">
+              <span class="game-icon">{{ gameConfigs[gameType]?.icon }}</span>
+              <div>
+                <h3 class="game-name">{{ getGameLabel(gameType) }}</h3>
+                <p class="game-desc">{{ getGameDesc(gameType) }}</p>
+                <div class="game-progress" v-if="getGameBestScore(gameType) > 0">
+                  <StarRating :stars="getGameStars(gameType)" size="sm" />
+                  <span class="best-score">{{ t('best') }}: {{ getGameBestScore(gameType) }}</span>
+                </div>
               </div>
             </div>
+            <GameButton size="sm" @click="launchGame(gameType)">{{ t('play') }}</GameButton>
           </div>
-          <GameButton size="sm" @click="launchGame(gameType)">{{ t('play') }}</GameButton>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   </div>
 
   <div v-else class="planet-not-found">
@@ -147,11 +151,20 @@ function getGameBestScore(gameType: string): number {
 
 <style scoped>
 .planet-view {
-  padding: var(--space-md) var(--game-padding) var(--space-2xl);
-  max-width: 600px;
-  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+}
+
+.planet-intro,
+.planet-activities {
   display: flex;
   flex-direction: column;
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+.planet-activities {
   gap: var(--space-lg);
 }
 
@@ -162,27 +175,22 @@ function getGameBestScore(gameType: string): number {
 }
 
 .planet-visual {
-  position: relative;
   flex-shrink: 0;
 }
 
 .planet-circle {
-  width: 72px;
-  height: 72px;
+  width: 120px;
+  height: 120px;
+  border: var(--outline);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
-  box-shadow: 0 0 30px currentColor;
-  overflow: hidden;
-  position: relative;
 }
 
 .planet-image {
-  width: 120px;
-  height: 120px;
-  filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.25));
+  width: 130px;
+  height: 130px;
   animation: planet-float 4s ease-in-out infinite;
 }
 
@@ -194,126 +202,112 @@ function getGameBestScore(gameType: string): number {
 
 .planet-initial {
   font-family: var(--font-heading);
-  font-size: var(--font-size-2xl);
+  font-size: var(--font-size-3xl);
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.9);
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
 }
 
-.planet-name {
-  font-size: var(--font-size-2xl);
+.planet-view .planet-name {
+  font-size: var(--font-size-3xl);
 }
 
 .planet-desc {
-  color: var(--color-text-muted);
   margin-top: 4px;
+  line-height: 1.4;
+  color: var(--color-text-muted);
 }
 
 .planet-stats {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-sm);
 }
 
 .stat-item {
-  background: var(--color-bg-card);
-  border-radius: var(--border-radius-sm);
-  padding: var(--space-sm) var(--space-md);
+  padding: var(--space-sm) 14px;
+  border-radius: var(--border-radius-md);
+  background: var(--color-bg-well);
 }
 
 .stat-label {
-  font-size: var(--font-size-xs);
-  color: var(--color-text-dim);
   display: block;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
 }
 
 .stat-value {
   font-family: var(--font-heading);
-  font-size: var(--font-size-sm);
   font-weight: 600;
 }
 
 .fun-fact-callout {
   display: flex;
-  align-items: flex-start;
-  gap: var(--space-sm);
-  background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 157, 61, 0.1));
-  border: 1px solid rgba(255, 215, 0, 0.2);
-  border-radius: var(--border-radius-md);
-  padding: var(--space-md);
+  align-items: center;
+  gap: 12px;
+  padding: 14px var(--space-md);
+  background: var(--color-gold);
+  color: var(--color-ink);
+  font-weight: 700;
+  line-height: 1.4;
 }
 
 .callout-icon {
-  font-size: 1.5rem;
+  font-size: 1.8rem;
   flex-shrink: 0;
 }
 
 .section-title {
-  font-size: var(--font-size-lg);
-  margin-bottom: var(--space-sm);
+  font-size: var(--font-size-xl);
+  margin-bottom: 12px;
 }
 
-.facts-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-sm);
-}
-
-@media (max-width: 400px) {
-  .facts-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
+.facts-grid,
 .games-list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-sm);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
 }
 
 .game-card {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-md);
-  background: var(--color-bg-card);
-  border-radius: var(--border-radius-md);
-  padding: var(--space-md);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  gap: 12px;
+  padding: 14px;
+}
+
+.game-card .game-btn {
+  flex-shrink: 0;
 }
 
 .game-card-info {
   display: flex;
   align-items: center;
-  gap: var(--space-sm);
+  gap: 12px;
   min-width: 0;
 }
 
 .game-icon {
-  font-size: 2rem;
+  font-size: 2.4rem;
   flex-shrink: 0;
 }
 
 .game-name {
-  font-size: var(--font-size-base);
-  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
 }
 
-.game-desc {
+.game-desc,
+.best-score {
   font-size: var(--font-size-xs);
+  line-height: 1.35;
   color: var(--color-text-muted);
 }
 
 .game-progress {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-sm);
+  column-gap: var(--space-sm);
   margin-top: 4px;
-}
-
-.best-score {
-  font-size: var(--font-size-xs);
-  color: var(--color-text-dim);
 }
 
 .planet-not-found {
@@ -323,5 +317,45 @@ function getGameBestScore(gameType: string): number {
   align-items: center;
   justify-content: center;
   gap: var(--space-md);
+}
+
+/* Wide screens: the planet stays in view beside its facts and games */
+@media (min-width: 900px) {
+  .planet-view {
+    max-width: 1080px;
+    grid-template-columns: 360px minmax(0, 1fr);
+    gap: var(--space-2xl);
+    align-items: start;
+  }
+
+  .planet-intro {
+    position: sticky;
+    top: var(--space-lg);
+  }
+
+  .planet-header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .planet-image {
+    width: 220px;
+    height: 220px;
+  }
+
+  .facts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 360px) {
+  .planet-image {
+    width: 92px;
+    height: 92px;
+  }
+
+  .planet-view .planet-name {
+    font-size: var(--font-size-2xl);
+  }
 }
 </style>

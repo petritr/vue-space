@@ -8,71 +8,55 @@ defineProps<{
 </script>
 
 <template>
-  <div class="badge" :class="{ 'badge--unlocked': unlocked, 'badge--locked': !unlocked }">
-    <div class="badge-icon">
-      <span v-if="unlocked">{{ icon }}</span>
-      <span v-else class="badge-lock">&#128274;</span>
-    </div>
-    <div class="badge-info">
-      <span class="badge-name">{{ unlocked ? name : '???' }}</span>
-      <span class="badge-desc">{{ description }}</span>
-    </div>
+  <div class="badge panel" :class="{ 'badge--locked': !unlocked }">
+    <div class="badge-medal" aria-hidden="true">{{ icon }}</div>
+    <p class="badge-name">{{ name }}</p>
+    <p class="badge-desc">{{ description }}</p>
   </div>
 </template>
 
 <style scoped>
 .badge {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: var(--space-sm);
-  padding: var(--space-sm) var(--space-md);
-  border-radius: var(--border-radius-md);
-  transition: transform var(--transition-fast);
+  gap: 4px;
+  padding: var(--space-md) var(--space-sm);
+  text-align: center;
 }
 
-.badge--unlocked {
-  background: rgba(255, 215, 0, 0.1);
-  border: 1px solid rgba(255, 215, 0, 0.3);
-}
-
-.badge--locked {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  opacity: 0.6;
-}
-
-.badge-icon {
-  font-size: 2rem;
-  width: 48px;
-  height: 48px;
+.badge-medal {
+  width: 72px;
+  height: 72px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: var(--border-radius-full);
-  background: rgba(255, 255, 255, 0.05);
-  flex-shrink: 0;
-}
-
-.badge-lock {
-  font-size: 1.4rem;
-  opacity: 0.4;
-}
-
-.badge-info {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
+  margin-bottom: var(--space-xs);
+  border: var(--outline);
+  border-radius: 50%;
+  background: var(--color-gold);
+  font-size: 2.2rem;
 }
 
 .badge-name {
   font-family: var(--font-heading);
   font-weight: 600;
-  font-size: var(--font-size-sm);
 }
 
 .badge-desc {
   font-size: var(--font-size-xs);
+  line-height: 1.35;
   color: var(--color-text-muted);
+}
+
+/* Still to earn: an empty slot that shows what is waiting */
+.badge--locked {
+  background: var(--color-bg-well);
+}
+
+.badge--locked .badge-medal {
+  background: var(--color-bg-card);
+  color: transparent;
+  text-shadow: 0 0 0 var(--color-ink);
 }
 </style>

@@ -22,7 +22,7 @@ function handleClick() {
 
 <template>
   <button
-    class="game-btn"
+    class="game-btn toy"
     :class="[
       `game-btn--${variant ?? 'primary'}`,
       `game-btn--${size ?? 'md'}`,
@@ -41,17 +41,7 @@ function handleClick() {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  border-radius: var(--border-radius-md);
-  font-family: var(--font-heading);
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
-  position: relative;
-  overflow: hidden;
-}
-
-.game-btn:active:not(.game-btn--disabled) {
-  transform: scale(0.95);
+  color: #fff;
 }
 
 .game-btn--block {
@@ -60,56 +50,45 @@ function handleClick() {
 
 .game-btn--sm {
   min-height: 44px;
-  padding: 8px 20px;
-  font-size: var(--font-size-sm);
-}
-
-.game-btn--md {
-  min-height: var(--button-min-height);
-  padding: 12px 28px;
+  padding: 6px 18px;
   font-size: var(--font-size-base);
 }
 
-.game-btn--lg {
-  min-height: 64px;
-  padding: 16px 36px;
+.game-btn--md {
+  min-height: 54px;
+  padding: 10px 26px;
   font-size: var(--font-size-lg);
 }
 
-.game-btn--primary {
-  background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
-  color: #fff;
-  box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+.game-btn--lg {
+  min-height: 68px;
+  padding: 14px 32px;
+  font-size: var(--font-size-xl);
+  border-radius: 22px;
+  --ledge: 7px;
 }
 
-.game-btn--primary:hover:not(.game-btn--disabled) {
-  box-shadow: 0 6px 25px rgba(0, 212, 255, 0.5);
+.game-btn--primary {
+  --face: var(--color-primary);
+  color: var(--color-ink);
 }
 
 .game-btn--secondary {
-  background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%);
-  color: #fff;
-  box-shadow: 0 4px 15px rgba(168, 85, 247, 0.3);
-}
-
-.game-btn--secondary:hover:not(.game-btn--disabled) {
-  box-shadow: 0 6px 25px rgba(168, 85, 247, 0.5);
+  --face: var(--color-secondary);
 }
 
 .game-btn--success {
-  background: var(--color-success);
-  color: #0a2e0a;
-  box-shadow: 0 4px 15px rgba(125, 255, 107, 0.3);
+  --face: var(--color-success);
+  color: var(--color-ink);
 }
 
 .game-btn--danger {
-  background: var(--color-danger);
-  color: #1a0a0a;
-  box-shadow: 0 4px 15px rgba(255, 87, 87, 0.3);
+  --face: var(--color-danger);
+  color: var(--color-ink);
 }
 
 .game-btn--disabled {
-  opacity: 0.5;
+  opacity: 0.45;
   cursor: not-allowed;
 }
 </style>

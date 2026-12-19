@@ -48,8 +48,8 @@ function startAdventure() {
         <button
           v-for="avatar in avatars"
           :key="avatar.id"
-          class="avatar-option"
-          :class="{ 'avatar-option--selected': selectedAvatar === avatar.id }"
+          class="avatar-option toy"
+          :aria-pressed="selectedAvatar === avatar.id"
           @click="selectAvatar(avatar.id)"
           :aria-label="`Select ${avatar.name} avatar`"
         >
@@ -72,11 +72,11 @@ function startAdventure() {
 
 <style scoped>
 .profile-setup {
-  padding: var(--space-lg) var(--game-padding);
+  padding: var(--space-lg) var(--game-padding) var(--space-2xl);
   display: flex;
   flex-direction: column;
   gap: var(--space-lg);
-  max-width: 480px;
+  max-width: 520px;
   margin: 0 auto;
 }
 
@@ -86,32 +86,32 @@ function startAdventure() {
 }
 
 .input-label {
-  font-family: var(--font-heading);
-  font-size: var(--font-size-base);
-  color: var(--color-text-muted);
-  margin-bottom: var(--space-sm);
   display: block;
+  margin-bottom: var(--space-sm);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
 }
 
 .name-input {
   width: 100%;
   padding: 14px 18px;
+  border: var(--outline);
   border-radius: var(--border-radius-md);
-  border: 2px solid rgba(255, 255, 255, 0.15);
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--color-text);
-  font-family: var(--font-body);
-  font-size: var(--font-size-lg);
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl);
+  font-weight: 500;
   outline: none;
-  transition: border-color var(--transition-fast);
 }
 
 .name-input:focus {
-  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px var(--color-gold);
 }
 
 .name-input::placeholder {
-  color: var(--color-text-dim);
+  color: #7a6fa8;
 }
 
 .avatar-grid {
@@ -124,30 +124,18 @@ function startAdventure() {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: var(--space-sm);
-  border-radius: var(--border-radius-md);
-  border: 2px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.05);
-  transition: all var(--transition-fast);
-}
-
-.avatar-option:hover {
-  background: rgba(255, 255, 255, 0.1);
-}
-
-.avatar-option--selected {
-  border-color: var(--color-primary);
-  background: rgba(0, 212, 255, 0.15);
-  box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
+  gap: 2px;
+  padding: var(--space-sm) 2px;
 }
 
 .avatar-emoji {
-  font-size: 2rem;
+  font-size: 2.6rem;
+  line-height: 1.2;
 }
 
 .avatar-name {
-  font-size: var(--font-size-xs);
-  color: var(--color-text-muted);
+  max-width: 100%;
+  font-size: clamp(0.75rem, 3.4vw, 0.9375rem);
+  font-weight: 500;
 }
 </style>

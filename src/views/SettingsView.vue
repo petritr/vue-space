@@ -6,6 +6,7 @@ import { useProgressStore } from '@/stores/progressStore'
 import { useLeaderboardStore } from '@/stores/leaderboardStore'
 import { useI18n } from '@/i18n'
 import GameButton from '@/components/ui/GameButton.vue'
+import AppIcon from '@/components/ui/AppIcon.vue'
 import Modal from '@/components/ui/Modal.vue'
 
 const settingsStore = useSettingsStore()
@@ -25,22 +26,22 @@ function resetAllProgress() {
 </script>
 
 <template>
-  <div class="settings-view">
+  <div class="settings-view page">
     <h1>{{ t('settingsTitle') }}</h1>
 
-    <section class="settings-section">
+    <section class="settings-section panel">
       <h2 class="section-title">{{ t('language') }}</h2>
       <div class="language-switcher">
         <button
-          class="lang-btn"
-          :class="{ 'lang-btn--active': settingsStore.locale === 'en' }"
+          class="lang-btn toy"
+          :aria-pressed="settingsStore.locale === 'en'"
           @click="settingsStore.setLocale('en')"
         >
           English
         </button>
         <button
-          class="lang-btn"
-          :class="{ 'lang-btn--active': settingsStore.locale === 'de' }"
+          class="lang-btn toy"
+          :aria-pressed="settingsStore.locale === 'de'"
           @click="settingsStore.setLocale('de')"
         >
           Deutsch
@@ -48,7 +49,7 @@ function resetAllProgress() {
       </div>
     </section>
 
-    <section class="settings-section">
+    <section class="settings-section panel">
       <h2 class="section-title">{{ t('audio') }}</h2>
 
       <div class="setting-row">
@@ -63,8 +64,8 @@ function resetAllProgress() {
           @input="settingsStore.setMusicVolume(Number(($event.target as HTMLInputElement).value))"
           class="slider"
         />
-        <button class="mute-btn" @click="settingsStore.toggleMusicMute()" :aria-label="t('musicVolume')" :aria-pressed="!settingsStore.isMusicMuted">
-          {{ settingsStore.isMusicMuted ? '&#128263;' : '&#128266;' }}
+        <button class="mute-btn toy toy--round" @click="settingsStore.toggleMusicMute()" :aria-label="t('musicVolume')" :aria-pressed="!settingsStore.isMusicMuted">
+          <AppIcon :name="settingsStore.isMusicMuted ? 'muted' : 'sound'" />
         </button>
       </div>
 
@@ -80,13 +81,13 @@ function resetAllProgress() {
           @input="settingsStore.setSfxVolume(Number(($event.target as HTMLInputElement).value))"
           class="slider"
         />
-        <button class="mute-btn" @click="settingsStore.toggleSfxMute()" :aria-label="t('soundEffects')" :aria-pressed="!settingsStore.isSfxMuted">
-          {{ settingsStore.isSfxMuted ? '&#128263;' : '&#128264;' }}
+        <button class="mute-btn toy toy--round" @click="settingsStore.toggleSfxMute()" :aria-label="t('soundEffects')" :aria-pressed="!settingsStore.isSfxMuted">
+          <AppIcon :name="settingsStore.isSfxMuted ? 'muted' : 'sound'" />
         </button>
       </div>
     </section>
 
-    <section class="settings-section">
+    <section class="settings-section panel">
       <h2 class="section-title">{{ t('accessibility') }}</h2>
 
       <label class="toggle-row">
@@ -100,7 +101,7 @@ function resetAllProgress() {
       </label>
     </section>
 
-    <section class="settings-section">
+    <section class="settings-section panel">
       <h2 class="section-title">{{ t('progress') }}</h2>
       <GameButton size="sm" variant="danger" @click="showResetConfirm = true">
         {{ t('resetAllProgress') }}
@@ -118,107 +119,108 @@ function resetAllProgress() {
 </template>
 
 <style scoped>
-.settings-view {
-  padding: var(--space-md) var(--game-padding) var(--space-2xl);
-  max-width: 500px;
-  margin: 0 auto;
-}
-
 .settings-view h1 {
-  font-size: var(--font-size-2xl);
-  margin-bottom: var(--space-lg);
+  margin-bottom: var(--space-md);
 }
 
 .settings-section {
-  margin-bottom: var(--space-xl);
-}
-
-.language-switcher {
-  display: flex;
-  gap: var(--space-sm);
-}
-
-.lang-btn {
-  flex: 1;
-  padding: 12px;
-  border-radius: var(--border-radius-md);
-  background: rgba(255, 255, 255, 0.08);
-  font-size: var(--font-size-base);
-  font-weight: 600;
-  transition: all var(--transition-fast);
-  border: 2px solid transparent;
-}
-
-.lang-btn--active {
-  background: rgba(0, 212, 255, 0.15);
-  border-color: var(--color-primary);
-  color: var(--color-primary);
+  padding: var(--space-md);
+  margin-bottom: var(--space-md);
 }
 
 .section-title {
   font-size: var(--font-size-lg);
-  margin-bottom: var(--space-md);
-  color: var(--color-text-muted);
+  margin-bottom: 12px;
+}
+
+.language-switcher {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+}
+
+.lang-btn {
+  min-height: 50px;
+  font-size: var(--font-size-base);
+}
+
+.lang-btn[aria-pressed='false'] {
+  --face: var(--color-secondary);
 }
 
 .setting-row {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto;
   align-items: center;
-  gap: var(--space-md);
-  margin-bottom: var(--space-md);
+  gap: 2px var(--space-md);
+}
+
+.setting-row + .setting-row {
+  margin-top: 12px;
 }
 
 .setting-label {
-  min-width: 120px;
-  font-size: var(--font-size-sm);
+  grid-column: 1 / -1;
 }
 
 .slider {
-  flex: 1;
-  height: 4px;
+  width: 100%;
+  height: 18px;
   -webkit-appearance: none;
   appearance: none;
-  background: rgba(255, 255, 255, 0.15);
-  border-radius: 2px;
-  outline: none;
+  background: var(--color-bg-well);
+  border: var(--outline);
+  border-radius: var(--border-radius-full);
 }
 
 .slider::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 28px;
-  height: 28px;
+  width: 34px;
+  height: 34px;
+  border: var(--outline);
   border-radius: 50%;
-  background: var(--color-primary);
+  background: var(--color-gold);
   cursor: pointer;
 }
 
-.mute-btn {
-  font-size: 1.4rem;
-  width: 48px;
-  height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--border-radius-full);
-  background: rgba(255, 255, 255, 0.08);
+.slider::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+  border: var(--outline);
+  border-radius: 50%;
+  background: var(--color-gold);
+  cursor: pointer;
+}
+
+/* Sound on is the normal state, so only muted stands out */
+.mute-btn[aria-pressed='true'] {
+  --face: var(--color-secondary);
+  color: #fff;
+}
+
+.mute-btn[aria-pressed='false'] {
+  --face: var(--color-danger);
+  color: var(--color-ink);
 }
 
 .toggle-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--space-sm) 0;
+  min-height: 48px;
   cursor: pointer;
 }
 
 .toggle {
-  width: 48px;
-  height: 26px;
+  width: 64px;
+  height: 36px;
+  flex-shrink: 0;
+  position: relative;
   -webkit-appearance: none;
   appearance: none;
-  border-radius: 13px;
-  background: rgba(255, 255, 255, 0.15);
-  position: relative;
+  border: var(--outline);
+  border-radius: var(--border-radius-full);
+  background: var(--color-bg-well);
   cursor: pointer;
   transition: background var(--transition-fast);
 }
@@ -226,25 +228,32 @@ function resetAllProgress() {
 .toggle::before {
   content: '';
   position: absolute;
-  width: 22px;
-  height: 22px;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   background: #fff;
-  top: 2px;
-  left: 2px;
   transition: transform var(--transition-fast);
 }
 
 .toggle:checked {
-  background: var(--color-primary);
+  background: var(--color-success);
 }
 
 .toggle:checked::before {
-  transform: translateX(22px);
+  transform: translateX(28px);
+}
+
+.slider:focus-visible,
+.toggle:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
 }
 
 .modal-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-sm);
   margin-top: var(--space-md);
 }

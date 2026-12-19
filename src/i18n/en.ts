@@ -373,4 +373,16 @@ export default {
   'galaxy.crab.fact1': 'This glowing cloud is what is left of a star that exploded.',
   'galaxy.crab.fact2': 'People in China saw the explosion in the year 1054. It was so bright you could see it during the day!',
   'galaxy.crab.fact3': 'In the middle, a tiny leftover star spins 30 times every second.',
+
+  // Header
+  level: 'Level {n}',
+
+  // Rocket paint
+  paintRocket: 'Paint your rocket',
+  'color.red': 'Red',
+  'color.orange': 'Orange',
+  'color.green': 'Green',
+  'color.blue': 'Blue',
+  'color.purple': 'Purple',
+  'color.pink': 'Pink',
 } as const

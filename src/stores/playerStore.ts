@@ -1,7 +1,8 @@
 import { ref, computed } from 'vue'
 import { defineStore } from 'pinia'
 import { getLevelForXp, getXpForNextLevel } from '@/data/gameConfig'
-import { ships } from '@/data/ships'
+import { ships, avatars } from '@/data/ships'
+import type { RocketColor } from '@/utils/rocketArt'
 
 export const usePlayerStore = defineStore(
   'player',
@@ -11,6 +12,7 @@ export const usePlayerStore = defineStore(
     const xp = ref(0)
     const unlockedShipIds = ref<string[]>(['rocket'])
     const selectedShipId = ref('rocket')
+    const rocketColor = ref<RocketColor>('red')
     const unlockedBadgeIds = ref<string[]>([])
     const totalGamesPlayed = ref(0)
 
@@ -18,6 +20,8 @@ export const usePlayerStore = defineStore(
     const currentLevel = computed(() => getLevelForXp(xp.value))
     const xpProgress = computed(() => getXpForNextLevel(xp.value))
     const selectedShip = computed(() => ships.find((s) => s.id === selectedShipId.value) ?? ships[0])
+
+    const pilotEmoji = computed(() => avatars.find((a) => a.id === avatarId.value)?.emoji ?? '👩‍🚀')
 
     function setupProfile(playerName: string, avatar: string) {
       name.value = playerName
@@ -68,6 +72,8 @@ export const usePlayerStore = defineStore(
       xp,
       unlockedShipIds,
       selectedShipId,
+      rocketColor,
+      pilotEmoji,
       unlockedBadgeIds,
       totalGamesPlayed,
       isProfileSetup,

@@ -1,21 +1,32 @@
 <script setup lang="ts">
+import { ref, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { usePlayerStore } from '@/stores/playerStore'
 import { useI18n } from '@/i18n'
 import Starfield from '@/components/canvas/Starfield.vue'
 import GameButton from '@/components/ui/GameButton.vue'
+import RocketShip from '@/components/ui/RocketShip.vue'
 
 const router = useRouter()
 const playerStore = usePlayerStore()
 const { t } = useI18n()
 
+const LAUNCH_MS = 650
+const isLaunching = ref(false)
+let launchTimer: ReturnType<typeof setTimeout> | undefined
+
 function startAdventure() {
-  if (playerStore.isProfileSetup) {
-    router.push({ name: 'solar-system' })
-  } else {
-    router.push({ name: 'profile' })
+  if (isLaunching.value) return
+  const open = () => router.push({ name: playerStore.isProfileSetup ? 'solar-system' : 'profile' })
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    open()
+    return
   }
+  isLaunching.value = true
+  launchTimer = setTimeout(open, LAUNCH_MS)
 }
+
+onUnmounted(() => clearTimeout(launchTimer))
 </script>
 
 <template>
@@ -24,7 +35,9 @@ function startAdventure() {
 
     <div class="home-content">
       <div class="title-section">
-        <span class="title-emoji">&#128640;</span>
+        <div class="rocket" :class="{ 'rocket--launching': isLaunching }">
+          <RocketShip class="rocket-art" flame />
+        </div>
         <h1 class="title">{{ t('appTitle') }}</h1>
         <p class="subtitle">{{ t('appSubtitle') }}</p>
       </div>
@@ -67,7 +80,8 @@ function startAdventure() {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-2xl);
+  gap: min(var(--space-2xl), 5vh);
+  max-width: 100%;
   padding: var(--game-padding);
   text-align: center;
 }
@@ -79,24 +93,29 @@ function startAdventure() {
   gap: var(--space-sm);
 }
 
-.title-emoji {
-  font-size: 4rem;
+.rocket-art {
+  height: clamp(110px, 30vh, 260px);
   animation: float 3s ease-in-out infinite;
 }
 
+.rocket--launching {
+  transform: translateY(-110vh);
+  transition: transform 0.65s cubic-bezier(0.6, -0.15, 0.8, 0.4);
+}
+
+/* Toy lettering: solid color with the dark outline and edge of the buttons */
 .title {
-  font-size: var(--font-size-3xl);
-  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary), var(--color-primary));
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  animation: shimmer 3s linear infinite;
+  font-size: clamp(2.2rem, 12vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-gold);
+  -webkit-text-stroke: 10px var(--color-ink);
+  paint-order: stroke fill;
+  filter: drop-shadow(0 5px 0 var(--color-ink));
 }
 
 .subtitle {
   font-size: var(--font-size-lg);
-  color: var(--color-text-muted);
   font-family: var(--font-heading);
 }
 
@@ -110,17 +129,43 @@ function startAdventure() {
 
 .secondary-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-sm);
   justify-content: center;
 }
 
 @keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-12px) rotate(4deg); }
 }
 
-@keyframes shimmer {
-  0% { background-position: 0% center; }
-  100% { background-position: 200% center; }
+/* Phones held sideways: rocket beside the buttons */
+@media (max-height: 480px) and (min-width: 560px) {
+  .home-content {
+    display: grid;
+    grid-template-columns: auto minmax(0, 340px);
+    align-items: center;
+    column-gap: var(--space-2xl);
+  }
+
+  .title-section {
+    display: contents;
+  }
+
+  .rocket {
+    grid-row: 1 / 4;
+  }
+
+  .rocket-art {
+    height: min(70vh, 240px);
+  }
+
+  .title {
+    font-size: 2.6rem;
+  }
+
+  .home-content {
+    row-gap: 12px;
+  }
 }
 </style>

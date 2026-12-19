@@ -13,8 +13,8 @@ export default defineConfig({
         name: 'Space Explorer - Solar System Adventure',
         short_name: 'Space Explorer',
         description: 'Explore the solar system, visit planets, and play space mini-games!',
-        theme_color: '#0a0e2a',
-        background_color: '#0a0e2a',
+        theme_color: '#0d0b2e',
+        background_color: '#0d0b2e',
         display: 'standalone',
         orientation: 'portrait',
         icons: [

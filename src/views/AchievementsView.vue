@@ -9,10 +9,14 @@ const playerStore = usePlayerStore()
 const { t } = useI18n()
 const unlockedCount = playerStore.unlockedBadgeIds.length
 const totalCount = achievements.length
+// Earned badges first, the rest in their usual order
+const sortedBadges = [...achievements].sort(
+  (a, b) => Number(playerStore.hasBadge(b.id)) - Number(playerStore.hasBadge(a.id)),
+)
 </script>
 
 <template>
-  <div class="achievements-view">
+  <div class="achievements-view page">
     <div class="achievements-header">
       <h1>{{ t('badgesTitle') }}</h1>
       <div class="achievement-progress">
@@ -27,7 +31,7 @@ const totalCount = achievements.length
 
     <div class="badges-grid">
       <Badge
-        v-for="badge in achievements"
+        v-for="badge in sortedBadges"
         :key="badge.id"
         :icon="badge.icon"
         :name="t(`achievement.${badge.id}` as any) ?? badge.name"
@@ -40,35 +44,30 @@ const totalCount = achievements.length
 
 <style scoped>
 .achievements-view {
-  padding: var(--space-md) var(--game-padding) var(--space-2xl);
-  max-width: 600px;
-  margin: 0 auto;
+  max-width: 900px;
 }
 
 .achievements-header {
   margin-bottom: var(--space-lg);
 }
 
-.achievements-header h1 {
-  font-size: var(--font-size-2xl);
-  margin-bottom: var(--space-sm);
-}
-
 .achievement-progress {
   display: flex;
   align-items: center;
   gap: var(--space-md);
+  margin-top: var(--space-sm);
 }
 
 .count {
   font-family: var(--font-heading);
-  color: var(--color-text-muted);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
   white-space: nowrap;
 }
 
 .badges-grid {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-sm);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--space-md);
 }
 </style>

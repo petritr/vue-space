@@ -28,6 +28,7 @@ const percentage = computed(() => {
 
 <style scoped>
 .progress-bar {
+  flex: 1;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -35,15 +36,16 @@ const percentage = computed(() => {
 
 .progress-track {
   flex: 1;
-  height: 8px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 4px;
+  height: 20px;
+  background: var(--color-bg-well);
+  border: var(--outline);
+  border-radius: var(--border-radius-full);
   overflow: hidden;
 }
 
 .progress-fill {
   height: 100%;
-  border-radius: 4px;
+  border-radius: var(--border-radius-full);
   transition: width 0.5s ease;
 }
 

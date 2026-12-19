@@ -63,9 +63,10 @@ onUnmounted(() => clearTimeout(timer))
   gap: var(--space-md);
   padding: var(--space-sm) var(--space-lg);
   border-radius: var(--border-radius-lg);
-  background: #2a1a5e;
-  border: 2px solid var(--color-gold);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+  background: var(--color-gold);
+  color: var(--color-ink);
+  border: var(--outline);
+  box-shadow: 0 5px 0 var(--color-ink);
 }
 
 .toast-icon {
@@ -73,8 +74,7 @@ onUnmounted(() => clearTimeout(timer))
 }
 
 .toast-label {
-  font-size: var(--font-size-xs);
-  color: var(--color-gold);
+  font-size: var(--font-size-sm);
 }
 
 .toast-name {

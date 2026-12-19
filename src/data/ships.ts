@@ -1,11 +1,13 @@
 import type { Ship } from '@/types/player'
 
+/** The main ship has its own artwork, see RocketShip.vue. The others are emojis. */
+export const ROCKET_ID = 'rocket'
+
 export const ships: Ship[] = [
   {
-    id: 'rocket',
+    id: ROCKET_ID,
     name: 'Classic Rocket',
     emoji: '🚀',
-    rotation: Math.PI / 4,
     unlockRequirement: 'Available from the start',
   },
   {

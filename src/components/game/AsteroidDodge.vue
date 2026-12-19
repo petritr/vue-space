@@ -8,6 +8,8 @@ import { useGameStore } from '@/stores/gameStore'
 import { usePlayerStore } from '@/stores/playerStore'
 import { useAudio } from '@/composables/useAudio'
 import { randomRange, clamp } from '@/utils/math'
+import { ROCKET_ID } from '@/data/ships'
+import { rocketImageUrl } from '@/utils/rocketArt'
 import { checkAABB } from '@/utils/collision'
 import type { CanvasEntity } from '@/types/canvas'
 
@@ -28,6 +30,14 @@ interface Asteroid extends CanvasEntity {
 const SHIP_WIDTH = 40
 const SHIP_HEIGHT = 30
 const KEY_SPEED = 400
+const ROCKET_SIZE = 60
+
+const rocketImage = new Image()
+rocketImage.src = rocketImageUrl({
+  color: playerStore.rocketColor,
+  pilot: playerStore.pilotEmoji,
+  pilotRotation: -90,
+})
 
 const ship = { x: 80, y: 0, targetY: 0 }
 let asteroids: Asteroid[] = []
@@ -150,8 +160,8 @@ const { start, pause, resume } = useGameLoop({
 
     // Background gradient (space)
     const bg = c.createLinearGradient(0, 0, width.value, 0)
-    bg.addColorStop(0, '#0a0e2a')
-    bg.addColorStop(1, '#1a0a3e')
+    bg.addColorStop(0, '#0d0b2e')
+    bg.addColorStop(1, '#1d0f4a')
     c.fillStyle = bg
     c.fillRect(0, 0, width.value, height.value)
 
@@ -194,23 +204,33 @@ const { start, pause, resume } = useGameLoop({
     // Draw ship
     c.save()
     c.translate(ship.x, ship.y)
+    const isRocket = playerStore.selectedShipId === ROCKET_ID
     // Engine flame
+    const flameStart = isRocket ? -ROCKET_SIZE * 0.38 : -SHIP_WIDTH / 3
+    const flameEnd = isRocket ? -ROCKET_SIZE * 0.55 : -SHIP_WIDTH / 2
     const flameSize = 5 + Math.random() * 8
     c.beginPath()
-    c.moveTo(-SHIP_WIDTH / 3, -6)
-    c.lineTo(-SHIP_WIDTH / 2 - flameSize, 0)
-    c.lineTo(-SHIP_WIDTH / 3, 6)
+    c.moveTo(flameStart, -6)
+    c.lineTo(flameEnd - flameSize, 0)
+    c.lineTo(flameStart, 6)
     c.fillStyle = '#ffaa00'
     c.fill()
     // Ship body: the one chosen on the ship page
-    const { emoji, rotation = 0, mirrored } = playerStore.selectedShip
-    c.rotate(rotation)
-    if (mirrored) c.scale(-1, 1)
-    c.font = `${SHIP_WIDTH}px sans-serif`
-    c.textAlign = 'center'
-    c.textBaseline = 'middle'
-    c.fillStyle = '#fff'
-    c.fillText(emoji, 0, 0)
+    if (isRocket) {
+      c.rotate(Math.PI / 2)
+      if (rocketImage.complete && rocketImage.naturalWidth > 0) {
+        c.drawImage(rocketImage, -ROCKET_SIZE / 2, -ROCKET_SIZE / 2, ROCKET_SIZE, ROCKET_SIZE)
+      }
+    } else {
+      const { emoji, rotation = 0, mirrored } = playerStore.selectedShip
+      c.rotate(rotation)
+      if (mirrored) c.scale(-1, 1)
+      c.font = `${SHIP_WIDTH}px sans-serif`
+      c.textAlign = 'center'
+      c.textBaseline = 'middle'
+      c.fillStyle = '#fff'
+      c.fillText(emoji, 0, 0)
+    }
     c.restore()
 
     // Draw particles

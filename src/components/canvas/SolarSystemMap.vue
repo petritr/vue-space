@@ -23,23 +23,36 @@ const planetImages = usePlanetImages()
 
 let elapsed = 0
 
+/** Orbits stretch with the screen, so the map fills tall phones and wide monitors. */
+function getOrbitSize(planet: Planet): { x: number; y: number } {
+  const MAX_STRETCH = 1.55
+  const halfWidth = width.value / 2 - 34
+  const halfHeight = height.value / 2 - 44
+  // Keep the innermost planets clear of the Sun
+  const SUN_ROOM = 18
+  const spread = (half: number) => SUN_ROOM + planet.orbitRadius * (half - SUN_ROOM)
+  return {
+    x: spread(Math.min(halfWidth, Math.max(halfHeight * MAX_STRETCH, 300))),
+    y: spread(Math.min(halfHeight, halfWidth * MAX_STRETCH)),
+  }
+}
+
 function getPlanetScreenPos(planet: Planet): { x: number; y: number } {
   const cx = width.value / 2
   const cy = height.value / 2
-  const maxRadius = Math.min(cx, cy) * 0.9
-  const orbitR = planet.orbitRadius * maxRadius
+  const orbit = getOrbitSize(planet)
   // Spread the starting positions, otherwise all planets begin in one line
   const startAngle = planets.indexOf(planet) * 2.4
   const angle = startAngle + elapsed * planet.orbitSpeed * 0.1
   return {
-    x: cx + Math.cos(angle) * orbitR,
-    y: cy + Math.sin(angle) * orbitR,
+    x: cx + Math.cos(angle) * orbit.x,
+    y: cy + Math.sin(angle) * orbit.y,
   }
 }
 
 function getPlanetRadius(planet: Planet): number {
   const scale = Math.min(width.value, height.value) / 500
-  return Math.max(10, planet.size * scale * 0.75)
+  return Math.max(13, planet.size * scale)
 }
 
 // Small planets stay easy to hit: the nearest one within reach is chosen
@@ -75,29 +88,31 @@ const { start } = useGameLoop({
 
     // Draw sun
     const sunR = Math.max(14, maxRadius * 0.08)
-    const gradient = c.createRadialGradient(cx, cy, 0, cx, cy, sunR * 2)
-    gradient.addColorStop(0, '#ffdd44')
-    gradient.addColorStop(0.5, '#ffaa00')
-    gradient.addColorStop(1, 'rgba(255, 170, 0, 0)')
+    c.fillStyle = 'rgba(255, 165, 46, 0.25)'
     c.beginPath()
-    c.arc(cx, cy, sunR * 2, 0, Math.PI * 2)
-    c.fillStyle = gradient
+    c.arc(cx, cy, sunR * 1.45, 0, Math.PI * 2)
     c.fill()
-
+    c.fillStyle = '#ffd23f'
+    c.strokeStyle = '#180c40'
+    c.lineWidth = 3
     c.beginPath()
     c.arc(cx, cy, sunR, 0, Math.PI * 2)
-    c.fillStyle = '#ffdd44'
+    c.fill()
+    c.stroke()
+    c.fillStyle = 'rgba(255, 255, 255, 0.8)'
+    c.beginPath()
+    c.ellipse(cx - sunR * 0.4, cy - sunR * 0.45, sunR * 0.28, sunR * 0.14, -0.7, 0, Math.PI * 2)
     c.fill()
 
     // Draw orbits and planets
     for (const planet of planets) {
-      const orbitR = planet.orbitRadius * maxRadius
+      const orbit = getOrbitSize(planet)
 
       // Orbit ring
       c.beginPath()
-      c.arc(cx, cy, orbitR, 0, Math.PI * 2)
-      c.strokeStyle = 'rgba(255, 255, 255, 0.08)'
-      c.lineWidth = 1
+      c.ellipse(cx, cy, orbit.x, orbit.y, 0, 0, Math.PI * 2)
+      c.strokeStyle = 'rgba(185, 175, 240, 0.22)'
+      c.lineWidth = 2
       c.stroke()
 
       // Planet
@@ -140,10 +155,16 @@ const { start } = useGameLoop({
 
       // Planet name (localized)
       const planetLabel = t(`planet.${planet.id}` as any) ?? planet.name
-      c.font = `${Math.max(10, r * 0.8)}px "Fredoka Variable", sans-serif`
+      c.font = `600 ${Math.max(14, Math.min(20, r * 0.7))}px "Fredoka Variable", sans-serif`
       c.textAlign = 'center'
-      c.fillStyle = 'rgba(255, 255, 255, 0.8)'
-      c.fillText(planetLabel, pos.x, pos.y + r + Math.max(12, r * 0.9))
+      c.fillStyle = '#fff'
+      if (height.value < 320) {
+        // Phones held sideways: names beside the planets, so rows do not collide
+        c.textAlign = 'left'
+        c.fillText(planetLabel, pos.x + r * (planet.id === 'saturn' ? 1.7 : 1) + 5, pos.y + 5)
+      } else {
+        c.fillText(planetLabel, pos.x, pos.y + r + 18)
+      }
     }
   },
 })

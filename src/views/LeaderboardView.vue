@@ -28,15 +28,15 @@ function formatDate(isoDate: string): string {
 </script>
 
 <template>
-  <div class="leaderboard-view">
+  <div class="leaderboard-view page">
     <h1>{{ t('leaderboardTitle') }}</h1>
 
     <div class="tabs">
       <button
         v-for="tab in tabs"
         :key="tab"
-        class="tab"
-        :class="{ 'tab--active': activeTab === tab }"
+        class="tab toy"
+        :aria-pressed="activeTab === tab"
         @click="activeTab = tab"
       >
         {{ getTabLabel(tab) }}
@@ -47,14 +47,14 @@ function formatDate(isoDate: string): string {
       <div
         v-for="(entry, index) in entries"
         :key="index"
-        class="entry"
+        class="entry panel"
         :class="{ 'entry--top3': index < 3 }"
       >
         <span class="rank">{{ index + 1 }}</span>
         <div class="entry-info">
           <span class="entry-name">{{ entry.playerName }}</span>
           <span class="entry-meta">
-            {{ t(`planet.${entry.planetId}` as any) }} -
+            {{ t(`planet.${entry.planetId}` as any) }},
             {{ getTabLabel(entry.gameType) }}
           </span>
         </div>
@@ -73,71 +73,54 @@ function formatDate(isoDate: string): string {
 </template>
 
 <style scoped>
-.leaderboard-view {
-  padding: var(--space-md) var(--game-padding) var(--space-2xl);
-  max-width: 600px;
-  margin: 0 auto;
-}
-
 .leaderboard-view h1 {
-  font-size: var(--font-size-2xl);
   margin-bottom: var(--space-md);
 }
 
 .tabs {
   display: flex;
-  gap: var(--space-xs);
-  overflow-x: auto;
-  margin-bottom: var(--space-md);
-  padding-bottom: var(--space-xs);
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
 }
 
 .tab {
-  padding: 8px 16px;
-  border-radius: var(--border-radius-full);
-  background: rgba(255, 255, 255, 0.08);
-  font-size: var(--font-size-sm);
-  white-space: nowrap;
-  transition: all var(--transition-fast);
-}
-
-.tab--active {
-  background: var(--color-primary);
-  color: #000;
-  font-weight: 600;
+  min-height: 44px;
+  padding: 4px 14px;
+  --ledge: 4px;
 }
 
 .entries {
   display: flex;
   flex-direction: column;
-  gap: var(--space-xs);
+  gap: var(--space-sm);
 }
 
 .entry {
   display: flex;
   align-items: center;
-  gap: var(--space-md);
-  padding: var(--space-sm) var(--space-md);
-  border-radius: var(--border-radius-sm);
-  background: var(--color-bg-card);
-}
-
-.entry--top3 {
-  background: rgba(255, 215, 0, 0.08);
-  border: 1px solid rgba(255, 215, 0, 0.15);
+  gap: 12px;
+  padding: 10px 14px;
 }
 
 .rank {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: var(--outline);
+  border-radius: 50%;
+  background: var(--color-bg-well);
   font-family: var(--font-heading);
   font-size: var(--font-size-lg);
   font-weight: 700;
-  color: var(--color-text-dim);
-  width: 30px;
-  text-align: center;
 }
 
 .entry--top3 .rank {
-  color: var(--color-gold);
+  background: var(--color-gold);
+  color: var(--color-ink);
 }
 
 .entry-info {
@@ -149,13 +132,15 @@ function formatDate(isoDate: string): string {
 
 .entry-name {
   font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
   font-weight: 600;
-  font-size: var(--font-size-sm);
+  line-height: 1.2;
 }
 
-.entry-meta {
+.entry-meta,
+.score-date {
   font-size: var(--font-size-xs);
-  color: var(--color-text-dim);
+  color: var(--color-text-muted);
 }
 
 .entry-score {
@@ -166,13 +151,10 @@ function formatDate(isoDate: string): string {
 
 .score-value {
   font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
   font-weight: 700;
+  line-height: 1.2;
   color: var(--color-gold);
-}
-
-.score-date {
-  font-size: var(--font-size-xs);
-  color: var(--color-text-dim);
 }
 
 .empty-state {
@@ -180,15 +162,11 @@ function formatDate(isoDate: string): string {
   flex-direction: column;
   align-items: center;
   gap: var(--space-md);
-  padding: var(--space-2xl);
+  padding: var(--space-2xl) var(--space-md);
   text-align: center;
 }
 
 .empty-icon {
-  font-size: 3rem;
-}
-
-.empty-state p {
-  color: var(--color-text-muted);
+  font-size: 4rem;
 }
 </style>

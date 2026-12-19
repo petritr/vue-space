@@ -5,8 +5,9 @@ A free browser game that takes children (about 6 to 10 years old) on a trip thro
 **[Play it now](https://petritr.github.io/vue-space/)**
 
 <p>
-  <img src="docs/solar-system.png" alt="Map of the solar system with eight cartoon planets" width="300" />
-  <img src="docs/milky-way.png" alt="The Milky Way with places to explore" width="300" />
+  <img src="docs/home.png" alt="Start screen with a cartoon rocket and an astronaut at the window" width="260" />
+  <img src="docs/solar-system.png" alt="Map of the solar system with eight cartoon planets" width="260" />
+  <img src="docs/milky-way.png" alt="The Milky Way with places to explore" width="260" />
 </p>
 
 ## What you can do
@@ -14,7 +15,7 @@ A free browser game that takes children (about 6 to 10 years old) on a trip thro
 - Visit all 8 planets and flip their fact cards
 - Zoom out to the Milky Way and explore a black hole, nebulas and stars
 - Play three mini-games: Asteroid Dodge, Rock Collector and a quiz that is read aloud
-- Earn stars, levels, 20 badges and new ships
+- Earn stars, levels, 20 badges and new ships, and paint your own rocket
 
 The game has no accounts, ads or tracking. Progress is saved only in your browser, and the game can be installed and played offline. Reading aloud uses your browser's voices, and some browsers create these online.
 
