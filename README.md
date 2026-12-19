@@ -2,6 +2,8 @@
 
 A free browser game that takes children (about 6 to 10 years old) on a trip through the solar system and the Milky Way. In English and German.
 
+**[Play it now](https://petritr.github.io/vue-space/)**
+
 <p>
   <img src="docs/solar-system.png" alt="Map of the solar system with eight cartoon planets" width="300" />
   <img src="docs/milky-way.png" alt="The Milky Way with places to explore" width="300" />
@@ -40,7 +42,9 @@ npm run dev
 | `npm run test:unit -- --run` | Runs the tests once |
 | `npm run lint` | Checks the code and fixes simple problems |
 
-To host it, upload `dist/` to any static host. Send unknown addresses to `index.html`, because the game uses normal page addresses such as `/planet/mars`. It expects to run at the root of a domain.
+To host it, upload `dist/` to any static host. Send unknown addresses to `index.html`, because the game uses normal page addresses such as `/planet/mars`. If it does not run at the root of a domain, pass the folder: `npm run build -- --base=/vue-space/`.
+
+Every push to `main` runs the checks and updates the public page through GitHub Actions.
 
 ## Contributing
 
