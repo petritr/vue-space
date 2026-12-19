@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 200 200">
+<defs><radialGradient id="g" cx=".35" cy=".3" r=".85"><stop stop-color="#5fd0ff"/><stop offset="1" stop-color="#1b7be0"/></radialGradient><clipPath id="c"><circle cx="100" cy="100" r="94"/></clipPath></defs>
+<g transform="translate(0 0) scale(1)"><g clip-path="url(#c)"><circle cx="100" cy="100" r="94" fill="url(#g)"/>
+<g fill="#5bd65b" stroke="#2c9a45" stroke-width="5" stroke-linejoin="round"><path d="M22 48Q45 12 88 16Q104 24 92 38Q98 52 80 58Q72 76 56 78Q48 94 34 82Q14 78 22 48Z"/><path d="M66 100Q90 90 102 110Q116 122 100 138Q96 168 80 178Q66 164 68 142Q52 120 66 100Z"/><path d="M130 48Q150 28 182 42L204 88Q196 128 176 126Q170 150 154 146Q142 130 146 112Q122 104 124 82Q118 62 130 48Z"/></g>
+<g fill="#fff" opacity=".95"><path d="M92 72a11 11 0 0 1 20-6a13 13 0 0 1 24 4a9 9 0 0 1 2 18H96a8 8 0 0 1-4-16Z"/><path d="M18 122a9 9 0 0 1 17-5a11 11 0 0 1 19 5a7 7 0 0 1 0 14H20a7 7 0 0 1-2-14Z"/><path d="M110 156a8 8 0 0 1 15-4a10 10 0 0 1 18 4a7 7 0 0 1 0 13H112a7 7 0 0 1-2-13Z"/></g>
+<path d="M-10-10H210V210H-10Z M84 80m-100 0a100 100 0 1 0 200 0a100 100 0 1 0-200 0Z" fill="#0c2f6b" fill-rule="evenodd" opacity=".38"/>
+<ellipse cx="60" cy="46" rx="25" ry="12" transform="rotate(-38 60 46)" fill="#fff" opacity=".75"/><circle cx="35" cy="73" r="6" fill="#fff" opacity=".75"/></g>
+<circle cx="100" cy="100" r="94" fill="none" stroke="#0c2f6b" stroke-width="8"/></g>
+</svg>
